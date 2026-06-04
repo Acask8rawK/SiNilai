@@ -120,6 +120,10 @@ export async function requireSessionRole(allowedRoles: UserRole | UserRole[]) {
   return session;
 }
 
+export async function requireAdmin() {
+  return requireSessionRole("admin");
+}
+
 export function resolveAuthMessage(message: string | string[] | undefined) {
   const code = Array.isArray(message) ? message[0] : message;
 

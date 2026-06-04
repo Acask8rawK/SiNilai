@@ -1,13 +1,10 @@
-import { Users, GraduationCap, CheckCircle2, XCircle } from "lucide-react";
+import Link from "next/link";
+import { Users, GraduationCap, CheckCircle2, XCircle, UserCog } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DashboardShell } from "@/components/dashboard-shell";
-import {
-  ROLE_LABELS,
-  dashboardPathForRole,
-  readSessionToken,
-} from "@/lib/auth";
+import { Button } from "@/components/ui/button";
+import { ROLE_LABELS, requireAdmin } from "@/lib/auth";
 import { getAdminStats, getRoleDashboardCopy } from "@/lib/dashboard";
-import { redirect } from "next/navigation";
 
 type AdminStat = {
   key: keyof Awaited<ReturnType<typeof getAdminStats>>;
@@ -17,47 +14,40 @@ type AdminStat = {
   tone: "neutral" | "success" | "warning";
 };
 
-export default async function AdminDashboardPage() {
-  const session = await readSessionToken();
-  if (!session) {
-    redirect("/?message=session-expired");
-  }
-  if (session.role !== "admin") {
-    redirect(`${dashboardPathForRole(session.role)}?message=unauthorized`);
-  }
+const masterDataModules = [
+  {
+    title: "Akun",
+    description: "Kelola akun admin, guru, dan siswa untuk akses SiNilai.",
+    href: "/admin/akun",
+    cta: "Kelola Akun",
+    icon: UserCog,
+  },
+  {
+    title: "Siswa",
+    description: "Tambah, ubah, cari, dan lihat detail data siswa.",
+    href: "/admin/siswa",
+    cta: "Kelola Siswa",
+    icon: Users,
+  },
+  {
+    title: "Guru",
+    description: "Tambah, ubah, cari, dan hapus data guru beserta akun terkait.",
+    href: "/admin/guru",
+    cta: "Kelola Guru",
+    icon: GraduationCap,
+  },
+];
 
+export default async function AdminDashboardPage() {
+  const session = await requireAdmin();
   const copy = getRoleDashboardCopy("admin");
   const stats = await getAdminStats();
 
   const cards: AdminStat[] = [
-    {
-      key: "totalSiswa",
-      label: "Total Siswa",
-      value: stats.totalSiswa,
-      icon: Users,
-      tone: "neutral",
-    },
-    {
-      key: "totalGuru",
-      label: "Total Guru",
-      value: stats.totalGuru,
-      icon: GraduationCap,
-      tone: "neutral",
-    },
-    {
-      key: "siswaLulus",
-      label: "Siswa Lulus",
-      value: stats.siswaLulus,
-      icon: CheckCircle2,
-      tone: "success",
-    },
-    {
-      key: "siswaTidakLulus",
-      label: "Siswa Tidak Lulus",
-      value: stats.siswaTidakLulus,
-      icon: XCircle,
-      tone: "warning",
-    },
+    { key: "totalSiswa", label: "Total Siswa", value: stats.totalSiswa, icon: Users, tone: "neutral" },
+    { key: "totalGuru", label: "Total Guru", value: stats.totalGuru, icon: GraduationCap, tone: "neutral" },
+    { key: "siswaLulus", label: "Siswa Lulus", value: stats.siswaLulus, icon: CheckCircle2, tone: "success" },
+    { key: "siswaTidakLulus", label: "Siswa Tidak Lulus", value: stats.siswaTidakLulus, icon: XCircle, tone: "warning" },
   ];
 
   return (
@@ -67,10 +57,7 @@ export default async function AdminDashboardPage() {
       description={copy.description}
       username={session.username}
     >
-      <section
-        aria-labelledby="admin-stats-heading"
-        className="space-y-3"
-      >
+      <section aria-labelledby="admin-stats-heading" className="space-y-3">
         <h2 id="admin-stats-heading" className="sr-only">
           Statistik utama SiNilai
         </h2>
@@ -96,9 +83,7 @@ export default async function AdminDashboardPage() {
                     <Icon className="size-5" />
                   </span>
                 </div>
-                <CardTitle className="text-2xl font-semibold text-slate-950">
-                  {value}
-                </CardTitle>
+                <CardTitle className="text-2xl font-semibold text-slate-950">{value}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm leading-6 text-slate-500">
@@ -111,30 +96,34 @@ export default async function AdminDashboardPage() {
       </section>
 
       <section className="mt-8 space-y-3" aria-labelledby="admin-master-data">
-        <h2
-          id="admin-master-data"
-          className="text-xl font-semibold leading-tight text-slate-950"
-        >
-          Master Data
-        </h2>
-        <p className="text-base leading-7 text-slate-600">
-          Akses pengelolaan master data akan tersedia setelah phase 2 siap.
-        </p>
-        <Card className="border-slate-200 bg-white shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-base font-semibold text-slate-950">
-              Master Data Admin
-            </CardTitle>
-            <CardDescription>
-              Pintu masuk ke pengelolaan siswa, guru, dan kelas.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="inline-flex items-center rounded-full bg-[#F3D98F]/40 px-3 py-1 text-sm font-semibold text-slate-700">
-              Akan tersedia pada phase berikutnya
-            </p>
-          </CardContent>
-        </Card>
+        <div className="space-y-1">
+          <h2 id="admin-master-data" className="text-xl font-semibold leading-tight text-slate-950">
+            Modul Master Data
+          </h2>
+          <p className="text-base leading-7 text-slate-600">
+            Pilih modul untuk merawat akun pengguna, data siswa, dan data guru.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {masterDataModules.map(({ title, description, href, cta, icon: Icon }) => (
+            <Card key={href} className="border-slate-200 bg-white shadow-sm">
+              <CardHeader className="space-y-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-md bg-[#7298C7]/10 text-[#7298C7]">
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <div className="space-y-1">
+                  <CardTitle className="text-xl font-semibold text-slate-950">{title}</CardTitle>
+                  <CardDescription className="text-base leading-7">{description}</CardDescription>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <Button asChild className="h-11 bg-[#7298C7] text-white hover:bg-[#6287b6] sm:h-9">
+                  <Link href={href}>{cta}</Link>
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </section>
     </DashboardShell>
   );
