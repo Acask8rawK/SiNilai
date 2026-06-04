@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
 
   try {
     await db.query(
-      "INSERT INTO users (username, password_hash, role) VALUES ($1, $2, $3)",
+      "INSERT INTO users (username, password, role) VALUES ($1, $2, $3)",
       [username, passwordHash, role],
     );
   } catch (error) {

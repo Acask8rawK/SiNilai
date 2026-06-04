@@ -71,7 +71,7 @@ export async function POST(request: NextRequest, ctx: { params: Promise<{ id: st
     if (password) {
       const passwordHash = await bcrypt.hash(password, BCRYPT_SALT_ROUNDS);
       const result = await db.query(
-        "UPDATE users SET username = $1, role = $2, password_hash = $3 WHERE id = $4",
+        "UPDATE users SET username = $1, role = $2, password = $3 WHERE id = $4",
         [username, role, passwordHash, id],
       );
       if (result.rowCount === 0) {

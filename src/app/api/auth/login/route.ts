@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 type UserRow = {
   id: number | string;
   username: string;
-  password_hash: string;
+  password: string;
   role: string;
 };
 
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const result = await db.query<UserRow>(
-      "SELECT id, username, password_hash, role FROM users WHERE username = $1 LIMIT 1",
+      "SELECT id, username, password, role FROM users WHERE username = $1 LIMIT 1",
       [username],
     );
     user = result.rows[0];
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
   let passwordValid = false;
 
   try {
-    passwordValid = await bcrypt.compare(password, user.password_hash);
+    passwordValid = await bcrypt.compare(password, user.password);
   } catch {
     passwordValid = false;
   }
