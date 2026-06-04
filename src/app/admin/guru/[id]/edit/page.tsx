@@ -13,6 +13,15 @@ import { db } from "@/lib/db";
 type GuruRecord = {
   id: number;
   user_id: number;
+  teacher_id: string;
+  name: string;
+  subject: string;
+  username: string;
+};
+
+type GuruFormValues = {
+  id: number;
+  user_id: number;
   id_guru: string;
   nama: string;
   mata_pelajaran: string;
@@ -38,12 +47,12 @@ export default async function EditGuruPage({ params, searchParams }: EditGuruPag
     notFound();
   }
 
-  let guru: GuruRecord | null = null;
+  let guru: GuruFormValues | null = null;
   let loadError: string | null = null;
 
   try {
     const result = await db.query<GuruRecord>(
-      `SELECT t.id, t.user_id, t.id_guru, t.nama, t.mata_pelajaran, u.username
+      `SELECT t.id, t.user_id, t.teacher_id, t.name, t.subject, u.username
          FROM teachers t
          JOIN users u ON u.id = t.user_id
          WHERE t.id = $1
@@ -55,9 +64,9 @@ export default async function EditGuruPage({ params, searchParams }: EditGuruPag
       guru = {
         id: Number(row.id),
         user_id: Number(row.user_id),
-        id_guru: row.id_guru ?? "",
-        nama: row.nama ?? "",
-        mata_pelajaran: row.mata_pelajaran ?? "",
+        id_guru: row.teacher_id ?? "",
+        nama: row.name ?? "",
+        mata_pelajaran: row.subject ?? "",
         username: row.username ?? "",
       };
     }

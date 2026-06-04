@@ -9,6 +9,14 @@ import { requireAdmin } from "@/lib/auth";
 import { resolveAdminMessage } from "@/lib/resolve-message";
 import { db } from "@/lib/db";
 
+type GuruDbRow = {
+  id: number;
+  teacher_id: string;
+  name: string;
+  subject: string;
+  username: string;
+};
+
 type GuruRow = {
   id: number;
   id_guru: string;
@@ -39,20 +47,20 @@ export default async function GuruPage({ searchParams }: GuruPageProps) {
   let hitCap = false;
 
   try {
-    const result = await db.query<GuruRow>(
-      `SELECT t.id, t.id_guru, t.nama, t.mata_pelajaran, u.username
+    const result = await db.query<GuruDbRow>(
+      `SELECT t.id, t.teacher_id, t.name, t.subject, u.username
          FROM teachers t
          JOIN users u ON u.id = t.user_id
-         WHERE ($1::text IS NULL OR t.nama ILIKE '%' || $1 || '%' OR t.id_guru ILIKE '%' || $1 || '%')
-         ORDER BY t.nama ASC
+         WHERE ($1::text IS NULL OR t.name ILIKE '%' || $1 || '%' OR t.teacher_id ILIKE '%' || $1 || '%')
+         ORDER BY t.name ASC
          LIMIT ${MAX_ROWS + 1}`,
       [query ? query : null],
     );
     const fetched = result.rows.map((row) => ({
       id: Number(row.id),
-      id_guru: row.id_guru ?? "",
-      nama: row.nama ?? "",
-      mata_pelajaran: row.mata_pelajaran ?? "",
+      id_guru: row.teacher_id ?? "",
+      nama: row.name ?? "",
+      mata_pelajaran: row.subject ?? "",
       username: row.username ?? "",
     }));
     if (fetched.length > MAX_ROWS) {

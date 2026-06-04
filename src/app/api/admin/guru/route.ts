@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
 
     try {
       await client.query(
-        "INSERT INTO teachers (user_id, id_guru, nama, mata_pelajaran) VALUES ($1, $2, $3, $4)",
+        "INSERT INTO teachers (user_id, teacher_id, name, subject) VALUES ($1, $2, $3, $4)",
         [userId, idGuru, nama, mataPelajaran],
       );
     } catch (innerError) {
