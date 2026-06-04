@@ -139,7 +139,7 @@ export async function POST(request: NextRequest, ctx: { params: Promise<{ id: st
 
     try {
       await client.query(
-        "UPDATE students SET nis = $1, nama = $2, kelas = $3 WHERE id = $4",
+        "UPDATE students SET nis = $1, name = $2, class_name = $3 WHERE id = $4",
         [nis, nama, kelas, id],
       );
     } catch (siswaError) {

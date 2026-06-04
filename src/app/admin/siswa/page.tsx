@@ -12,6 +12,14 @@ import { db } from "@/lib/db";
 type SiswaRow = {
   id: number;
   nis: string;
+  name: string;
+  class_name: string;
+  username: string;
+};
+
+type SiswaView = {
+  id: number;
+  nis: string;
   nama: string;
   kelas: string;
   username: string;
@@ -34,25 +42,25 @@ export default async function SiswaPage({ searchParams }: SiswaPageProps) {
   const messageCode = Array.isArray(params.message) ? params.message[0] : params.message;
   const message = resolveAdminMessage(messageCode, "siswa");
 
-  let rows: SiswaRow[] = [];
+  let rows: SiswaView[] = [];
   let loadError: string | null = null;
   let hitCap = false;
 
   try {
     const result = await db.query<SiswaRow>(
-      `SELECT s.id, s.nis, s.nama, s.kelas, u.username
+      `SELECT s.id, s.nis, s.name, s.class_name, u.username
          FROM students s
          JOIN users u ON u.id = s.user_id
-         WHERE ($1::text IS NULL OR s.nama ILIKE '%' || $1 || '%' OR s.nis ILIKE '%' || $1 || '%')
-         ORDER BY s.nama ASC
+         WHERE ($1::text IS NULL OR s.name ILIKE '%' || $1 || '%' OR s.nis ILIKE '%' || $1 || '%')
+         ORDER BY s.name ASC
          LIMIT ${MAX_ROWS + 1}`,
       [query ? query : null],
     );
     const fetched = result.rows.map((row) => ({
       id: Number(row.id),
       nis: row.nis ?? "",
-      nama: row.nama ?? "",
-      kelas: row.kelas ?? "",
+      nama: row.name ?? "",
+      kelas: row.class_name ?? "",
       username: row.username ?? "",
     }));
     if (fetched.length > MAX_ROWS) {

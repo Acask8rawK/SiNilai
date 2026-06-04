@@ -14,6 +14,15 @@ type SiswaRecord = {
   id: number;
   user_id: number;
   nis: string;
+  name: string;
+  class_name: string;
+  username: string;
+};
+
+type SiswaFormData = {
+  id: number;
+  user_id: number;
+  nis: string;
   nama: string;
   kelas: string;
   username: string;
@@ -38,12 +47,12 @@ export default async function EditSiswaPage({ params, searchParams }: EditSiswaP
     notFound();
   }
 
-  let siswa: SiswaRecord | null = null;
+  let siswa: SiswaFormData | null = null;
   let loadError: string | null = null;
 
   try {
     const result = await db.query<SiswaRecord>(
-      `SELECT s.id, s.user_id, s.nis, s.nama, s.kelas, u.username
+      `SELECT s.id, s.user_id, s.nis, s.name, s.class_name, u.username
          FROM students s
          JOIN users u ON u.id = s.user_id
          WHERE s.id = $1
@@ -56,8 +65,8 @@ export default async function EditSiswaPage({ params, searchParams }: EditSiswaP
         id: Number(row.id),
         user_id: Number(row.user_id),
         nis: row.nis ?? "",
-        nama: row.nama ?? "",
-        kelas: row.kelas ?? "",
+        nama: row.name ?? "",
+        kelas: row.class_name ?? "",
         username: row.username ?? "",
       };
     }

@@ -11,6 +11,15 @@ import { db } from "@/lib/db";
 type SiswaDetail = {
   id: number;
   nis: string;
+  name: string;
+  class_name: string;
+  username: string;
+  created_at: string | Date | null;
+};
+
+type SiswaView = {
+  id: number;
+  nis: string;
   nama: string;
   kelas: string;
   username: string;
@@ -43,12 +52,12 @@ export default async function DetailSiswaPage({ params }: DetailSiswaPageProps) 
     notFound();
   }
 
-  let siswa: SiswaDetail | null = null;
+  let siswa: SiswaView | null = null;
   let loadError: string | null = null;
 
   try {
     const result = await db.query<SiswaDetail>(
-      `SELECT s.id, s.nis, s.nama, s.kelas, u.username, s.created_at
+      `SELECT s.id, s.nis, s.name, s.class_name, u.username, s.created_at
          FROM students s
          JOIN users u ON u.id = s.user_id
          WHERE s.id = $1
@@ -60,8 +69,8 @@ export default async function DetailSiswaPage({ params }: DetailSiswaPageProps) 
       siswa = {
         id: Number(row.id),
         nis: row.nis ?? "",
-        nama: row.nama ?? "",
-        kelas: row.kelas ?? "",
+        nama: row.name ?? "",
+        kelas: row.class_name ?? "",
         username: row.username ?? "",
         created_at: row.created_at ?? null,
       };
