@@ -22,6 +22,7 @@ Pengolahan nilai siswa harus bisa dilakukan cepat, akurat, dan jelas oleh tiap r
 - [ ] Siswa dapat melihat nilai pribadi, nilai akhir, status kelulusan, dan mengunduh laporan.
 - [ ] Sistem menghitung nilai akhir dan status kelulusan secara otomatis.
 - [ ] Sistem menyediakan pencarian, rekap, dan export laporan PDF/Excel.
+- [ ] Semua antarmuka pengguna menggunakan Bahasa Indonesia.
 
 ### Out of Scope
 
@@ -35,6 +36,7 @@ Pengolahan nilai siswa harus bisa dilakukan cepat, akurat, dan jelas oleh tiap r
 - User juga memberi dokumen progres `what ive done.docx` yang menunjukkan fondasi proyek sudah dibuat: create-next-app, dependency dasar, setup shadcn/ui, skema database PostgreSQL, dan koneksi awal database.
 - Repo saat ini masih berada pada tahap scaffold: landing page bawaan Next masih ada, `src/lib/db.ts` sudah dibuat, dan beberapa komponen UI shadcn sudah tersedia.
 - Referensi visual sudah diberikan melalui image color palette dan typography untuk dipakai sebagai arah desain UI nanti.
+- User menegaskan bahwa semua teks antarmuka harus menggunakan Bahasa Indonesia.
 - Dokumen spesifikasi menyebut Next.js 15, tetapi repo yang aktif saat ini sudah menggunakan Next.js 16.2.7, React 19.2.4, Tailwind CSS 4, dan shadcn/ui. Perencanaan akan mengikuti stack aktual repo, bukan menurunkan versi ke spesifikasi lama.
 - Skema database yang sudah disiapkan user mencakup tabel `users`, `students`, `teachers`, `grades`, dan `reports`.
 - Sistem memakai 3 role utama: `admin`, `guru`, dan `siswa`, dengan redirect dashboard otomatis berdasarkan role dari tabel `users`.
@@ -48,6 +50,7 @@ Pengolahan nilai siswa harus bisa dilakukan cepat, akurat, dan jelas oleh tiap r
 - **Performance**: Waktu respons target maksimal 3 detik dan mampu menangani minimal 500 data siswa — berasal dari dokumen spesifikasi.
 - **Scope**: Sistem hanya untuk pengolahan nilai akademik — pembayaran dan absensi tidak termasuk.
 - **UX**: UI harus responsif, mudah dipakai oleh pengguna non-teknis, dan navigasinya sederhana — kebutuhan non-fungsional utama.
+- **Language**: Semua antarmuka user-facing harus berbahasa Indonesia — ini instruksi eksplisit dari user.
 - **Delivery style**: User meminta proses dibuat cepat dan ringan, tanpa fokus pada automated testing berat — mempengaruhi cara fase-fase akan disusun.
 
 ## Key Decisions
@@ -58,6 +61,7 @@ Pengolahan nilai siswa harus bisa dilakukan cepat, akurat, dan jelas oleh tiap r
 | Gunakan stack aktual repo (Next.js 16) alih-alih patuh literal ke spesifikasi Next.js 15 | Repo aktif sudah berjalan di versi yang lebih baru, dan menurunkan versi akan menambah kerja tanpa nilai tambahan | — Pending |
 | Pertahankan arsitektur 3 role: admin, guru, siswa | Ini adalah inti use case dan alur sistem di dokumen spesifikasi | — Pending |
 | Prioritaskan setup planning yang cepat dan minim overhead | User secara eksplisit meminta proses yang lebih cepat dan tidak berat di automated testing | — Pending |
+| Gunakan Bahasa Indonesia untuk seluruh antarmuka pengguna | User menambahkan persyaratan bahasa setelah review requirements | — Pending |
 | Tunda keputusan detail rumus final score sampai phase planning jika belum ditemukan sumber yang lebih spesifik | Dokumen menuntut perhitungan otomatis tetapi bobot rumus tidak tertulis jelas di teks yang tersedia | — Pending |
 
 ## Evolution
