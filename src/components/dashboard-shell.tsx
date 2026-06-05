@@ -25,7 +25,7 @@ export function DashboardShell({
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-950">
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             {mobileNavigation ? <div className="sm:hidden">{mobileNavigation}</div> : null}
             <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[#7298C7]">
@@ -35,28 +35,27 @@ export function DashboardShell({
               {roleLabel}
             </Badge>
           </div>
-          <div className="flex items-center justify-between gap-3 sm:justify-end">
-            <span className="text-sm text-slate-600">
-              Masuk sebagai <span className="font-semibold text-slate-900">{username}</span>
-            </span>
-            <form action="/api/auth/logout" method="post">
-              <Button
-                type="submit"
-                variant="outline"
-                size="default"
-                className="h-11 gap-2 border-slate-300 bg-white text-slate-900 hover:bg-slate-100 sm:h-9"
-              >
-                <LogOut aria-hidden className="size-4" />
-                <span>Keluar</span>
-              </Button>
-            </form>
-          </div>
         </div>
       </header>
       <div className="mx-auto flex w-full max-w-7xl gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {navigation ? (
-          <aside className="hidden h-[calc(100vh-6rem)] w-64 shrink-0 self-start overflow-hidden border-r border-slate-200 bg-white pr-3 lg:sticky lg:top-24 lg:block">
-            <div className="h-full overflow-y-auto py-2">{navigation}</div>
+          <aside className="hidden h-[calc(100vh-6rem)] w-64 shrink-0 self-start overflow-hidden border-r border-slate-200 bg-white lg:sticky lg:top-24 lg:flex lg:flex-col">
+            <div className="h-full overflow-y-auto px-4 py-4">{navigation}</div>
+            <div className="border-t border-slate-200 px-4 py-3">
+              <p className="text-xs text-slate-500">Masuk sebagai</p>
+              <p className="mt-0.5 truncate text-sm font-semibold text-slate-900">{username}</p>
+              <form action="/api/auth/logout" method="post" className="mt-3">
+                <Button
+                  type="submit"
+                  variant="outline"
+                  size="default"
+                  className="h-9 w-full justify-center gap-2 border-slate-300 bg-white text-slate-900 hover:bg-slate-100"
+                >
+                  <LogOut aria-hidden className="size-4" />
+                  <span>Keluar</span>
+                </Button>
+              </form>
+            </div>
           </aside>
         ) : null}
         <main className="min-w-0 flex-1">
