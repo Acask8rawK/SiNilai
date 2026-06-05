@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, BookOpenCheck, Download, GraduationCap, Layers3, TriangleAlert } from "lucide-react";
-import { DashboardShell } from "@/components/dashboard-shell";
+import { SiswaShell } from "@/components/siswa-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,7 +12,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { ROLE_LABELS, requireSiswa } from "@/lib/auth";
+import { requireSiswa } from "@/lib/auth";
 import { MAX_REPORT_ROWS, getStudentReportByUserId, type StudentReportRow } from "@/lib/student-report";
 
 export const dynamic = "force-dynamic";
@@ -56,11 +56,11 @@ export default async function SiswaNilaiPage() {
   };
 
   return (
-    <DashboardShell
-      roleLabel={ROLE_LABELS.siswa}
+    <SiswaShell
+      session={session}
       title="Portal Nilai Pribadi"
       description="Lihat rincian nilai, nilai akhir, dan status kelulusan Anda secara mandiri."
-      username={session.username}
+      active="nilai"
     >
       <div className="space-y-6">
         <Card className="border-slate-200 bg-white shadow-sm">
@@ -266,6 +266,6 @@ export default async function SiswaNilaiPage() {
           </CardContent>
         </Card>
       </div>
-    </DashboardShell>
+    </SiswaShell>
   );
 }

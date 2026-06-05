@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Users, GraduationCap, CheckCircle2, XCircle, UserCog, ClipboardList } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { DashboardShell } from "@/components/dashboard-shell";
+import { AdminShell } from "@/components/admin-shell";
+import { AdminStatusChart } from "@/components/admin-status-chart";
 import { Button } from "@/components/ui/button";
-import { ROLE_LABELS, requireAdmin } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { getAdminStats, getRoleDashboardCopy } from "@/lib/dashboard";
 
 type AdminStat = {
@@ -61,11 +62,11 @@ export default async function AdminDashboardPage() {
   ];
 
   return (
-    <DashboardShell
-      roleLabel={ROLE_LABELS.admin}
+    <AdminShell
+      session={session}
       title={copy.title}
       description={copy.description}
-      username={session.username}
+      active="dashboard"
     >
       <section aria-labelledby="admin-stats-heading" className="space-y-3">
         <h2 id="admin-stats-heading" className="sr-only">
@@ -103,6 +104,28 @@ export default async function AdminDashboardPage() {
             </Card>
           ))}
         </div>
+      </section>
+
+      <section className="mt-8" aria-labelledby="admin-kelulusan-chart">
+        <Card className="border-slate-200 bg-white shadow-sm">
+          <CardHeader className="space-y-2">
+            <CardTitle id="admin-kelulusan-chart" className="text-lg font-semibold text-slate-950">
+              Ringkasan Kelulusan Siswa
+            </CardTitle>
+            <CardDescription>
+              Grafik ini memakai data yang sama dengan kartu statistik di atas dan membantu admin membaca kondisi kelulusan secara cepat.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <AdminStatusChart
+              passed={stats.siswaLulus}
+              failed={stats.siswaTidakLulus}
+            />
+            <p className="text-sm leading-6 text-slate-500">
+              Jika seluruh nilai masih kosong, grafik tetap tampil dengan nilai 0 tanpa memengaruhi dashboard admin.
+            </p>
+          </CardContent>
+        </Card>
       </section>
 
       <section className="mt-8 space-y-3" aria-labelledby="admin-master-data">
@@ -166,6 +189,6 @@ export default async function AdminDashboardPage() {
           ))}
         </div>
       </section>
-    </DashboardShell>
+    </AdminShell>
   );
 }

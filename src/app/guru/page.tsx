@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ClipboardList } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { DashboardShell } from "@/components/dashboard-shell";
+import { GuruShell } from "@/components/guru-shell";
 import { Button } from "@/components/ui/button";
 import {
-  ROLE_LABELS,
   dashboardPathForRole,
   readSessionToken,
 } from "@/lib/auth";
@@ -23,11 +22,11 @@ export default async function GuruDashboardPage() {
   const copy = getRoleDashboardCopy("guru");
 
   return (
-    <DashboardShell
-      roleLabel={ROLE_LABELS.guru}
+    <GuruShell
+      session={session}
       title={copy.title}
       description={copy.description}
-      username={session.username}
+      active="dashboard"
     >
       <section
         aria-labelledby="guru-primary-entry"
@@ -61,6 +60,6 @@ export default async function GuruDashboardPage() {
           </CardContent>
         </Card>
       </section>
-    </DashboardShell>
+    </GuruShell>
   );
 }

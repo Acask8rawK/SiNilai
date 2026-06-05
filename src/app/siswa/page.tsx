@@ -2,9 +2,8 @@ import Link from "next/link";
 import { ArrowRight, BookOpenCheck } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { DashboardShell } from "@/components/dashboard-shell";
+import { SiswaShell } from "@/components/siswa-shell";
 import {
-  ROLE_LABELS,
   dashboardPathForRole,
   readSessionToken,
 } from "@/lib/auth";
@@ -23,11 +22,11 @@ export default async function SiswaDashboardPage() {
   const copy = getRoleDashboardCopy("siswa");
 
   return (
-    <DashboardShell
-      roleLabel={ROLE_LABELS.siswa}
+    <SiswaShell
+      session={session}
       title={copy.title}
       description={copy.description}
-      username={session.username}
+      active="dashboard"
     >
       <section
         aria-labelledby="siswa-primary-entry"
@@ -67,6 +66,6 @@ export default async function SiswaDashboardPage() {
           </CardContent>
         </Card>
       </section>
-    </DashboardShell>
+    </SiswaShell>
   );
 }
