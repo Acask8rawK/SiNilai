@@ -9,6 +9,8 @@ type DashboardShellProps = {
   description: string;
   username: string;
   children: ReactNode;
+  navigation?: ReactNode;
+  mobileNavigation?: ReactNode;
 };
 
 export function DashboardShell({
@@ -17,12 +19,15 @@ export function DashboardShell({
   description,
   username,
   children,
+  navigation,
+  mobileNavigation,
 }: DashboardShellProps) {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-950">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
+            {mobileNavigation ? <div className="sm:hidden">{mobileNavigation}</div> : null}
             <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[#7298C7]">
               SiNilai
             </span>
@@ -48,12 +53,21 @@ export function DashboardShell({
           </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <div className="mb-6 space-y-1">
-          <h1 className="text-[28px] font-semibold leading-tight text-slate-950">{title}</h1>
-          <p className="text-base leading-7 text-slate-600">{description}</p>
+      <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <div className={navigation ? "lg:flex lg:items-start lg:gap-6" : ""}>
+          {navigation ? (
+            <aside className="hidden lg:sticky lg:top-8 lg:block lg:w-64 lg:shrink-0">
+              {navigation}
+            </aside>
+          ) : null}
+          <div className="min-w-0 flex-1">
+            <div className="mb-6 space-y-1">
+              <h1 className="text-[28px] font-semibold leading-tight text-slate-950">{title}</h1>
+              <p className="text-base leading-7 text-slate-600">{description}</p>
+            </div>
+            {children}
+          </div>
         </div>
-        {children}
       </main>
     </div>
   );
