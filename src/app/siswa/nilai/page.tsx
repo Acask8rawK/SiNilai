@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, BookOpenCheck, GraduationCap, Layers3, TriangleAlert } from "lucide-react";
+import { ArrowLeft, BookOpenCheck, Download, GraduationCap, Layers3, TriangleAlert } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -82,16 +82,27 @@ export default async function SiswaNilaiPage() {
                   </CardDescription>
                 </div>
               </div>
-              <Button
-                asChild
-                variant="outline"
-                className="border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
-              >
-                <Link href="/siswa">
-                  <ArrowLeft className="size-4" />
-                  Kembali ke Dashboard
-                </Link>
-              </Button>
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                <Button
+                  asChild
+                  className="bg-[#7298C7] text-white hover:bg-[#5d82b3]"
+                >
+                  <Link href="/api/siswa/laporan" prefetch={false} download>
+                    <Download className="size-4" />
+                    Unduh Laporan PDF
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                >
+                  <Link href="/siswa">
+                    <ArrowLeft className="size-4" />
+                    Kembali ke Dashboard
+                  </Link>
+                </Button>
+              </div>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
