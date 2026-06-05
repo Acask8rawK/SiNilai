@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { ClipboardList } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DashboardShell } from "@/components/dashboard-shell";
+import { Button } from "@/components/ui/button";
 import {
   ROLE_LABELS,
   dashboardPathForRole,
@@ -50,11 +52,11 @@ export default async function GuruDashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            <p className="inline-flex items-center rounded-full bg-[#F3D98F]/40 px-3 py-1 text-sm font-semibold text-slate-700">
-              {copy.comingSoonLabel}
-            </p>
+            <Button asChild className="h-11 bg-[#7298C7] text-white hover:bg-[#6287b6] sm:h-9">
+              <Link href="/guru/nilai">Masuk</Link>
+            </Button>
             <p className="text-sm leading-6 text-slate-500">
-              Pintu masuk akan aktif otomatis setelah phase 3 selesai.
+              Input, validasi, buka kembali, dan rekap nilai siswa dari satu alur.
             </p>
           </CardContent>
         </Card>
