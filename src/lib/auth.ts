@@ -128,6 +128,10 @@ export async function requireGuru() {
   return requireSessionRole("guru");
 }
 
+export async function requireSiswa() {
+  return requireSessionRole("siswa");
+}
+
 export function resolveAuthMessage(message: string | string[] | undefined) {
   const code = Array.isArray(message) ? message[0] : message;
 
