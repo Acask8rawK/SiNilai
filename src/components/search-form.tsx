@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -14,8 +13,6 @@ export function SearchForm({
   defaultValue?: string;
   placeholder?: string;
 }) {
-  const [value, setValue] = useState(defaultValue);
-
   return (
     <form action={action} method="get" className="flex flex-col gap-3 sm:flex-row">
       <label htmlFor="q" className="sr-only">
@@ -24,8 +21,8 @@ export function SearchForm({
       <Input
         id="q"
         name="q"
-        value={value}
-        onChange={(event) => setValue(event.target.value)}
+        defaultValue={defaultValue}
+        key={defaultValue}
         placeholder={placeholder}
         className="h-11 bg-white text-base sm:h-9"
       />

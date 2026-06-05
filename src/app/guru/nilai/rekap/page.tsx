@@ -53,7 +53,7 @@ export default async function RekapNilaiPage({ searchParams }: RekapNilaiPagePro
     try {
       const [fetched, counts] = await Promise.all([
         listGradesForTeacher(teacher.id, query),
-        getGradeSummaryForTeacher(teacher.id),
+        getGradeSummaryForTeacher(teacher.id, query),
       ]);
       hitCap = fetched.length > MAX_GRADE_ROWS;
       rows = hitCap ? fetched.slice(0, MAX_GRADE_ROWS) : fetched;

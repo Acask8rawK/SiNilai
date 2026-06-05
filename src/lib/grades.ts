@@ -203,15 +203,19 @@ export async function validateGrade(id: number, teacherId: number, userId: numbe
   const finalScore = computeFinalScore(grade.taskScore, grade.utsScore, grade.uasScore);
   const status = computeStatus(finalScore);
 
-  await db.query(
+  const result = await db.query(
     `UPDATE grades
         SET final_score = $1,
             status = $2,
             validated_at = NOW(),
             validated_by = $3
-      WHERE id = $4 AND teacher_id = $5`,
+      WHERE id = $4 AND teacher_id = $5 AND validated_at IS NULL`,
     [finalScore, status, userId, id, teacherId],
   );
+
+  if ((result.rowCount ?? 0) === 0) {
+    return { status: "locked" as const };
+  }
 
   return { status: "ok" as const };
 }
@@ -228,16 +232,18 @@ export async function reopenGrade(id: number, teacherId: number) {
   return result.rowCount ?? 0;
 }
 
-export async function getGradeSummaryForTeacher(teacherId: number): Promise<GradeSummary> {
+export async function getGradeSummaryForTeacher(teacherId: number, query: string): Promise<GradeSummary> {
   const result = await db.query<SummaryRow>(
     `SELECT
         COUNT(*)::int AS total,
         COUNT(*) FILTER (WHERE validated_at IS NOT NULL)::int AS validated,
         COUNT(*) FILTER (WHERE status = 'Lulus')::int AS passed,
         COUNT(*) FILTER (WHERE status = 'Tidak Lulus')::int AS failed
-       FROM grades
-      WHERE teacher_id = $1`,
-    [teacherId],
+       FROM grades g
+       JOIN students s ON s.id = g.student_id
+      WHERE g.teacher_id = $1
+        AND ($2::text IS NULL OR s.name ILIKE '%' || $2 || '%' OR s.nis ILIKE '%' || $2 || '%')`,
+    [teacherId, query ? query : null],
   );
   const row = result.rows[0];
 
@@ -249,20 +255,24 @@ export async function getGradeSummaryForTeacher(teacherId: number): Promise<Grad
   };
 }
 
-export async function listStudentsForGradeForm() {
+export async function listStudentsForGradeForm(): Promise<{ rows: { id: number; nis: string; name: string; className: string }[]; hitCap: boolean }> {
   const result = await db.query<{
     id: number | string;
     nis: string;
     name: string;
     class_name: string;
   }>(
-    "SELECT id, nis, name, class_name FROM students ORDER BY name ASC LIMIT 500",
+    "SELECT id, nis, name, class_name FROM students ORDER BY name ASC LIMIT 501",
   );
 
-  return result.rows.map((row) => ({
+  const fetched = result.rows.map((row) => ({
     id: toNumber(row.id),
     nis: row.nis ?? "",
     name: row.name ?? "",
     className: row.class_name ?? "",
   }));
+  const hitCap = fetched.length > 500;
+  const rows = hitCap ? fetched.slice(0, 500) : fetched;
+
+  return { rows, hitCap };
 }

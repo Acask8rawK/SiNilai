@@ -48,8 +48,11 @@ export async function POST(request: NextRequest, ctx: { params: Promise<{ id: st
     }
 
     const result = await validateGrade(id, teacher.id, session.userId);
-    if (result.status !== "ok") {
-      return redirectTo("/guru/nilai", result.status, request);
+    if (result.status === "locked") {
+      return redirectTo("/guru/nilai", "locked", request);
+    }
+    if (result.status === "notfound") {
+      return redirectTo("/guru/nilai", "notfound", request);
     }
     return redirectTo("/guru/nilai", "validated", request);
   }
@@ -81,8 +84,16 @@ export async function POST(request: NextRequest, ctx: { params: Promise<{ id: st
 
   try {
     const changed = await updateGrade({ id, teacherId: teacher.id, taskScore, utsScore, uasScore });
-    return redirectTo("/guru/nilai", changed > 0 ? "updated" : "locked", request);
+    if (changed > 0) {
+      return redirectTo("/guru/nilai", "updated", request);
+    }
   } catch {
     return redirectTo(`/guru/nilai/${id}/edit`, "error", request);
   }
+
+  const after = await getGradeByIdForTeacher(id, teacher.id);
+  if (!after) {
+    return redirectTo("/guru/nilai", "notfound", request);
+  }
+  return redirectTo(`/guru/nilai/${id}/edit`, "locked", request);
 }

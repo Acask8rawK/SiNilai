@@ -19,7 +19,7 @@ type BaruNilaiPageProps = {
 export default async function BaruNilaiPage({ searchParams }: BaruNilaiPageProps) {
   const session = await requireGuru();
   const teacher = await getTeacherProfileForUser(session.userId);
-  const students = await listStudentsForGradeForm();
+  const { rows: students, hitCap: studentsHitCap } = await listStudentsForGradeForm();
   const params = (await searchParams) ?? {};
   const messageCode = Array.isArray(params.message) ? params.message[0] : params.message;
   const message = resolveGradeMessage(messageCode);
@@ -66,6 +66,7 @@ export default async function BaruNilaiPage({ searchParams }: BaruNilaiPageProps
                   </SelectContent>
                 </Select>
                 {students.length === 0 ? <p className="text-sm text-red-600">Belum ada data siswa. Admin perlu menambahkan siswa terlebih dahulu.</p> : null}
+                {studentsHitCap ? <p className="text-sm text-amber-700">Daftar siswa melebihi 500 baris. Silakan perbarui data atau hubungi admin jika siswa yang dicari tidak tampil.</p> : null}
               </div>
 
               <div className="rounded-md border border-[#F3D98F] bg-[#F3D98F]/25 px-4 py-3 text-sm leading-6 text-slate-700">
