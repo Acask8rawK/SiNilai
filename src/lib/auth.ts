@@ -124,6 +124,10 @@ export async function requireAdmin() {
   return requireSessionRole("admin");
 }
 
+export async function requireGuru() {
+  return requireSessionRole("guru");
+}
+
 export function resolveAuthMessage(message: string | string[] | undefined) {
   const code = Array.isArray(message) ? message[0] : message;
 
