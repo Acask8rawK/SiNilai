@@ -1,0 +1,77 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]:
+          - generic [ref=e6]: SiNilai
+          - generic [ref=e7]: Admin
+        - generic [ref=e8]:
+          - generic [ref=e9]: Masuk sebagai admin_pasya
+          - button "Keluar" [ref=e11]:
+            - img
+            - generic [ref=e12]: Keluar
+    - main [ref=e13]:
+      - generic [ref=e14]:
+        - heading "Dashboard Admin" [level=1] [ref=e15]
+        - paragraph [ref=e16]: Pantau ringkasan siswa, guru, dan status kelulusan dari satu tempat.
+      - region "Statistik utama SiNilai" [ref=e17]:
+        - heading "Statistik utama SiNilai" [level=2] [ref=e18]
+        - generic [ref=e19]:
+          - generic [ref=e20]:
+            - generic [ref=e21]:
+              - generic [ref=e22]:
+                - generic [ref=e23]: Total Siswa
+                - img [ref=e25]
+              - generic [ref=e30]: "0"
+            - paragraph [ref=e32]: Ringkasan agregat dari data master terbaru.
+          - generic [ref=e33]:
+            - generic [ref=e34]:
+              - generic [ref=e35]:
+                - generic [ref=e36]: Total Guru
+                - img [ref=e38]
+              - generic [ref=e41]: "0"
+            - paragraph [ref=e43]: Ringkasan agregat dari data master terbaru.
+          - generic [ref=e44]:
+            - generic [ref=e45]:
+              - generic [ref=e46]:
+                - generic [ref=e47]: Siswa Lulus
+                - img [ref=e49]
+              - generic [ref=e52]: "0"
+            - paragraph [ref=e54]: Ringkasan agregat dari data master terbaru.
+          - generic [ref=e55]:
+            - generic [ref=e56]:
+              - generic [ref=e57]:
+                - generic [ref=e58]: Siswa Tidak Lulus
+                - img [ref=e60]
+              - generic [ref=e64]: "0"
+            - paragraph [ref=e66]: Ringkasan agregat dari data master terbaru.
+      - region "Modul Master Data" [ref=e67]:
+        - generic [ref=e68]:
+          - heading "Modul Master Data" [level=2] [ref=e69]
+          - paragraph [ref=e70]: Pilih modul untuk merawat akun pengguna, data siswa, dan data guru.
+        - generic [ref=e71]:
+          - generic [ref=e72]:
+            - generic [ref=e73]:
+              - img [ref=e75]
+              - generic [ref=e87]:
+                - generic [ref=e88]: Akun
+                - generic [ref=e89]: Kelola akun admin, guru, dan siswa untuk akses SiNilai.
+            - link "Kelola Akun" [ref=e91] [cursor=pointer]:
+              - /url: /admin/akun
+          - generic [ref=e92]:
+            - generic [ref=e93]:
+              - img [ref=e95]
+              - generic [ref=e100]:
+                - generic [ref=e101]: Siswa
+                - generic [ref=e102]: Tambah, ubah, cari, dan lihat detail data siswa.
+            - link "Kelola Siswa" [ref=e104] [cursor=pointer]:
+              - /url: /admin/siswa
+          - generic [ref=e105]:
+            - generic [ref=e106]:
+              - img [ref=e108]
+              - generic [ref=e111]:
+                - generic [ref=e112]: Guru
+                - generic [ref=e113]: Tambah, ubah, cari, dan hapus data guru beserta akun terkait.
+            - link "Kelola Guru" [ref=e115] [cursor=pointer]:
+              - /url: /admin/guru
+  - alert [ref=e116]

@@ -1,0 +1,63 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]:
+          - generic [ref=e6]: SiNilai
+          - generic [ref=e7]: Admin
+        - generic [ref=e8]:
+          - generic [ref=e9]: Masuk sebagai admin_pasya
+          - button "Keluar" [ref=e11]:
+            - img
+            - generic [ref=e12]: Keluar
+    - main [ref=e13]:
+      - generic [ref=e14]:
+        - heading "Tambah Siswa" [level=1] [ref=e15]
+        - paragraph [ref=e16]: Buat siswa baru beserta akun login yang terkait untuk SiNilai.
+      - navigation "Navigasi master data" [ref=e17]:
+        - link "Akun" [ref=e18] [cursor=pointer]:
+          - /url: /admin/akun
+        - link "Siswa" [ref=e19] [cursor=pointer]:
+          - /url: /admin/siswa
+        - link "Guru" [ref=e20] [cursor=pointer]:
+          - /url: /admin/guru
+      - link "Kembali ke daftar siswa" [ref=e22] [cursor=pointer]:
+        - /url: /admin/siswa
+        - img
+        - generic [ref=e23]: Kembali ke daftar siswa
+      - generic [ref=e24]:
+        - generic [ref=e25]:
+          - generic [ref=e26]: Form Siswa Baru
+          - generic [ref=e27]: NIS dan username harus unik. Akun akan dibuat dengan role siswa.
+        - generic [ref=e28]:
+          - status [ref=e29]: Gagal memproses permintaan. Coba lagi.
+          - generic [ref=e30]:
+            - group "Data Akun" [ref=e31]:
+              - generic [ref=e32]: Data Akun
+              - generic [ref=e33]:
+                - text: Username
+                - textbox "Username" [ref=e34]:
+                  - /placeholder: "Contoh: 2024001.siswa"
+              - generic [ref=e35]:
+                - text: Password
+                - textbox "Password" [ref=e36]:
+                  - /placeholder: Minimal 6 karakter
+            - group "Data Siswa" [ref=e37]:
+              - generic [ref=e38]: Data Siswa
+              - generic [ref=e39]:
+                - text: NIS
+                - textbox "NIS" [ref=e40]:
+                  - /placeholder: "Contoh: 2024001"
+              - generic [ref=e41]:
+                - text: Nama
+                - textbox "Nama" [ref=e42]:
+                  - /placeholder: "Contoh: Anisa Putri"
+              - generic [ref=e43]:
+                - text: Kelas
+                - textbox "Kelas" [ref=e44]:
+                  - /placeholder: "Contoh: XII IPA 1"
+            - generic [ref=e45]:
+              - link "Batal" [ref=e46] [cursor=pointer]:
+                - /url: /admin/siswa
+              - button "Simpan Siswa" [ref=e47]
+  - alert [ref=e48]

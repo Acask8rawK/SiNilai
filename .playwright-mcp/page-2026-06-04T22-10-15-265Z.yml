@@ -1,0 +1,21 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - paragraph [ref=e6]: SiNilai
+        - heading "Masuk ke SiNilai" [level=1] [ref=e7]
+        - paragraph [ref=e8]: Gunakan username dan password untuk mengakses dashboard sesuai peran Anda.
+      - generic [ref=e9]:
+        - generic [ref=e10]:
+          - generic [ref=e11]: Masuk ke SiNilai
+          - generic [ref=e12]: Gunakan akun yang telah dibuat oleh admin sekolah.
+        - generic [ref=e14]:
+          - generic [ref=e15]:
+            - text: Username
+            - textbox "Username" [ref=e16]
+          - generic [ref=e17]:
+            - text: Password
+            - textbox "Password" [ref=e18]
+          - generic [ref=e19]: Username atau password salah. Periksa kembali data login Anda.
+          - button "Masuk ke Dashboard" [ref=e20]
+  - alert [ref=e21]
