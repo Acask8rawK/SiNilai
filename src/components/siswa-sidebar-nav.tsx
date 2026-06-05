@@ -11,11 +11,11 @@ export type SiswaActiveSection = (typeof SISWA_ITEMS)[number]["key"];
 
 export function SiswaSidebarNav({ active }: { active: SiswaActiveSection }) {
   return (
-    <nav aria-label="Navigasi siswa" className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-      <div className="mb-3 px-3">
+    <nav aria-label="Navigasi siswa" className="flex h-full flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+      <div className="px-3 pt-1">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Menu Siswa</p>
       </div>
-      <ul className="space-y-1">
+      <ul className="flex-1 space-y-1">
         {SISWA_ITEMS.map(({ href, label, key, icon: Icon }) => {
           const isActive = active === key;
           return (

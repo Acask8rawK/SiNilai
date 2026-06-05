@@ -20,11 +20,11 @@ export type AdminActiveSection = (typeof ADMIN_ITEMS)[number]["key"];
 
 export function AdminSidebarNav({ active }: { active: AdminActiveSection }) {
   return (
-    <nav aria-label="Navigasi admin" className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-      <div className="mb-3 px-3">
+    <nav aria-label="Navigasi admin" className="flex h-full flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+      <div className="px-3 pt-1">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Menu Admin</p>
       </div>
-      <ul className="space-y-1">
+      <ul className="flex-1 space-y-1">
         {ADMIN_ITEMS.map(({ href, label, key, icon: Icon }) => {
           const isActive = active === key;
           return (
