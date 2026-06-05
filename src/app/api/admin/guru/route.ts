@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
     await client.query("BEGIN");
 
     const userResult = await client.query<{ id: number | string }>(
-      "INSERT INTO users (username, password_hash, role) VALUES ($1, $2, 'guru') RETURNING id",
+      "INSERT INTO users (username, password, role) VALUES ($1, $2, 'guru') RETURNING id",
       [username, passwordHash],
     );
     const userId = Number(userResult.rows[0]?.id);

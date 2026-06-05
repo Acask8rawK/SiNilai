@@ -118,7 +118,7 @@ export async function POST(request: NextRequest, ctx: { params: Promise<{ id: st
       if (password) {
         const passwordHash = await bcrypt.hash(password, BCRYPT_SALT_ROUNDS);
         await client.query(
-          "UPDATE users SET username = $1, password_hash = $2, role = 'guru' WHERE id = $3",
+          "UPDATE users SET username = $1, password = $2, role = 'guru' WHERE id = $3",
           [username, passwordHash, userId],
         );
       } else {
