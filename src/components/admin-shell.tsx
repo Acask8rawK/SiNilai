@@ -7,6 +7,7 @@ const ADMIN_NAV = [
   { href: "/admin/akun", label: "Akun" },
   { href: "/admin/siswa", label: "Siswa" },
   { href: "/admin/guru", label: "Guru" },
+  { href: "/admin/nilai", label: "Nilai" },
 ];
 
 export function AdminShell({
@@ -19,7 +20,7 @@ export function AdminShell({
   session: SessionPayload;
   title: string;
   description: string;
-  active?: "akun" | "siswa" | "guru";
+  active?: "akun" | "siswa" | "guru" | "nilai";
   children: ReactNode;
 }) {
   return (

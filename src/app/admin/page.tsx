@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Users, GraduationCap, CheckCircle2, XCircle, UserCog } from "lucide-react";
+import { Users, GraduationCap, CheckCircle2, XCircle, UserCog, ClipboardList } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { Button } from "@/components/ui/button";
@@ -35,6 +35,16 @@ const masterDataModules = [
     href: "/admin/guru",
     cta: "Kelola Guru",
     icon: GraduationCap,
+  },
+];
+
+const gradeModules = [
+  {
+    title: "Lihat Nilai Siswa",
+    description: "Pantau seluruh nilai siswa, guru pengampu, nilai akhir, status kelulusan, dan status validasi.",
+    href: "/admin/nilai",
+    cta: "Lihat Nilai",
+    icon: ClipboardList,
   },
 ];
 
@@ -106,6 +116,37 @@ export default async function AdminDashboardPage() {
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {masterDataModules.map(({ title, description, href, cta, icon: Icon }) => (
+            <Card key={href} className="border-slate-200 bg-white shadow-sm">
+              <CardHeader className="space-y-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-md bg-[#7298C7]/10 text-[#7298C7]">
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <div className="space-y-1">
+                  <CardTitle className="text-xl font-semibold text-slate-950">{title}</CardTitle>
+                  <CardDescription className="text-base leading-7">{description}</CardDescription>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <Button asChild className="h-11 bg-[#7298C7] text-white hover:bg-[#6287b6] sm:h-9">
+                  <Link href={href}>{cta}</Link>
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-3" aria-labelledby="admin-grade-module">
+        <div className="space-y-1">
+          <h2 id="admin-grade-module" className="text-xl font-semibold leading-tight text-slate-950">
+            Modul Pengolahan Nilai
+          </h2>
+          <p className="text-base leading-7 text-slate-600">
+            Lihat seluruh nilai siswa secara read-only untuk memantau hasil belajar.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {gradeModules.map(({ title, description, href, cta, icon: Icon }) => (
             <Card key={href} className="border-slate-200 bg-white shadow-sm">
               <CardHeader className="space-y-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-md bg-[#7298C7]/10 text-[#7298C7]">
