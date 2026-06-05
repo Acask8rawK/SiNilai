@@ -1,5 +1,7 @@
-import { BookOpenCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpenCheck } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { DashboardShell } from "@/components/dashboard-shell";
 import {
   ROLE_LABELS,
@@ -49,13 +51,19 @@ export default async function SiswaDashboardPage() {
               {copy.entryBody}
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-3">
-            <p className="inline-flex items-center rounded-full bg-[#F3D98F]/40 px-3 py-1 text-sm font-semibold text-slate-700">
-              {copy.comingSoonLabel}
-            </p>
+          <CardContent className="space-y-4">
             <p className="text-sm leading-6 text-slate-500">
-              Pintu masuk akan aktif otomatis setelah phase 4 selesai.
+              Buka portal nilai pribadi untuk melihat rincian tugas, UTS, UAS, nilai akhir, dan status kelulusan Anda.
             </p>
+            <Button
+              asChild
+              className="h-11 bg-[#7298C7] text-white hover:bg-[#5f86b7] sm:h-10"
+            >
+              <Link href="/siswa/nilai">
+                Lihat Nilai Saya
+                <ArrowRight className="size-4" />
+              </Link>
+            </Button>
           </CardContent>
         </Card>
       </section>
