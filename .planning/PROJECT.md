@@ -2,67 +2,83 @@
 
 ## What This Is
 
-SiNilai adalah aplikasi web pengolahan nilai siswa untuk admin, guru, dan siswa. Aplikasi ini memusatkan login berbasis role, pengelolaan data akademik, input serta validasi nilai, perhitungan nilai akhir, status kelulusan, dan laporan hasil belajar dalam satu sistem yang rapi dan mudah dipakai. Proyek ini memakai fondasi Next.js yang sudah dibuat user dan akan dilanjutkan dengan arah visual mengikuti referensi color palette dan typography yang sudah diberikan.
+SiNilai adalah aplikasi web pengolahan nilai siswa berbasis role untuk admin, guru, dan siswa. Produk v1 sudah mencakup login berbasis role, master data akademik, pengolahan nilai, portal siswa, dan laporan admin. Milestone v1.2 memfokuskan pengembangan pada **periode akademik** dan **analitik nilai** agar sistem lebih siap dipakai lintas semester/tahun ajaran dan memberi insight yang lebih berguna bagi admin maupun guru.
 
 ## Core Value
 
 Pengolahan nilai siswa harus bisa dilakukan cepat, akurat, dan jelas oleh tiap role tanpa proses manual yang rawan salah.
 
+## Current Milestone: v1.2 Periode Akademik & Analitik Nilai
+
+**Goal:** Menjadikan SiNilai lebih siap dipakai secara operasional dengan dukungan periode akademik aktif serta dashboard analitik yang relevan untuk admin dan guru.
+
+**Target features:**
+- Admin dapat mengelola tahun ajaran dan semester serta menetapkan satu periode aktif sistem.
+- Nilai, laporan admin, portal siswa, dan rekap guru dapat difilter berdasarkan periode akademik.
+- Admin dan guru dapat melihat analitik nilai berbasis periode akademik.
+
 ## Requirements
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ Pengguna dapat login, logout, dan diarahkan ke dashboard sesuai role — v1.0 Phase 1
+- ✓ Admin dapat melihat dashboard dasar dan statistik inti — v1.0 Phase 1
+- ✓ Admin dapat mengelola akun, siswa, dan guru — v1.0 Phase 2
+- ✓ Guru dapat input, ubah, validasi, reopen, dan rekap nilai — v1.0 Phase 3
+- ✓ Sistem menghitung nilai akhir otomatis dan menentukan status lulus/tidak lulus — v1.0 Phase 3
+- ✓ Siswa dapat melihat nilai pribadi dan mengunduh laporan PDF — v1.0 Phase 4
+- ✓ Admin dapat melihat, memfilter, dan mengekspor laporan nilai ke PDF/Excel — v1.0 Phase 4
+- ✓ Semua antarmuka user-facing utama menggunakan Bahasa Indonesia dan mengikuti pola UI responsif — v1.0 baseline
 
 ### Active
 
-- [ ] Admin dapat login dan mengakses dashboard sesuai role.
-- [ ] Admin dapat mengelola data siswa, guru, akun, dan laporan nilai.
-- [ ] Guru dapat input, ubah, dan validasi nilai siswa.
-- [ ] Siswa dapat melihat nilai pribadi, nilai akhir, status kelulusan, dan mengunduh laporan.
-- [ ] Sistem menghitung nilai akhir dan status kelulusan secara otomatis.
-- [ ] Sistem menyediakan pencarian, rekap, dan export laporan PDF/Excel.
-- [ ] Semua antarmuka pengguna menggunakan Bahasa Indonesia.
+- [ ] Admin dapat membuat dan mengelola periode akademik (tahun ajaran + semester).
+- [ ] Sistem memiliki satu periode aktif yang menjadi default untuk input nilai baru.
+- [ ] Admin, guru, dan siswa dapat memakai filter periode akademik pada alur yang relevan.
+- [ ] Admin dan guru dapat melihat analitik nilai berbasis periode akademik.
+- [ ] Baseline flow v1 harus tetap berjalan tanpa regresi setelah model periode ditambahkan.
 
 ### Out of Scope
 
-- Pembayaran sekolah — tidak termasuk dalam dokumen spesifikasi.
+- Import Excel massal — bernilai tinggi, tetapi tidak dipilih untuk milestone v1.2.
+- Publish/unpublish nilai ke siswa — relevan setelah fondasi periode akademik stabil.
+- Audit log perubahan nilai — penting untuk governance, tetapi tidak masuk fokus milestone ini.
+- Riwayat export dan preset filter — optimasi laporan lanjutan, bukan prioritas saat ini.
+- Pembayaran sekolah — tidak termasuk dalam dokumen spesifikasi sistem.
 - Absensi siswa — secara eksplisit dikecualikan dari batasan sistem.
 - Aplikasi mobile native — fokus proyek saat ini adalah web responsif.
+- Multi-bahasa — user meminta seluruh antarmuka menggunakan Bahasa Indonesia.
 
 ## Context
 
-- Sumber utama konteks berasal dari dokumen spesifikasi `dokumentasi spesifikasi program_51422281.docx`.
-- User juga memberi dokumen progres `what ive done.docx` yang menunjukkan fondasi proyek sudah dibuat: create-next-app, dependency dasar, setup shadcn/ui, skema database PostgreSQL, dan koneksi awal database.
-- Repo saat ini masih berada pada tahap scaffold: landing page bawaan Next masih ada, `src/lib/db.ts` sudah dibuat, dan beberapa komponen UI shadcn sudah tersedia.
-- Referensi visual sudah diberikan melalui image color palette dan typography untuk dipakai sebagai arah desain UI nanti.
-- User menegaskan bahwa semua teks antarmuka harus menggunakan Bahasa Indonesia.
-- Dokumen spesifikasi menyebut Next.js 15, tetapi repo yang aktif saat ini sudah menggunakan Next.js 16.2.7, React 19.2.4, Tailwind CSS 4, dan shadcn/ui. Perencanaan akan mengikuti stack aktual repo, bukan menurunkan versi ke spesifikasi lama.
-- Skema database yang sudah disiapkan user mencakup tabel `users`, `students`, `teachers`, `grades`, dan `reports`.
-- Sistem memakai 3 role utama: `admin`, `guru`, dan `siswa`, dengan redirect dashboard otomatis berdasarkan role dari tabel `users`.
-- Ada satu detail bisnis yang masih perlu dipastikan saat planning fase implementasi: rumus bobot final score belum tertulis jelas di dokumen sumber walaupun fitur perhitungan otomatis diwajibkan.
+- Codebase aktif sudah menyelesaikan capability inti v1 melalui 4 phase: auth/role dashboard, master data admin, pengolahan nilai, serta portal siswa dan laporan admin.
+- Dokumentasi planning tertinggal dari codebase: beberapa requirement dan status roadmap/state belum sinkron dengan implementasi yang sudah ada.
+- Database aktif menggunakan PostgreSQL dengan query SQL manual lewat `pg`, bukan ORM.
+- Auth memakai JWT session cookie dan role gate server-side (`admin`, `guru`, `siswa`).
+- Rule bisnis inti pengolahan nilai sudah locked dan dipakai lintas modul.
+- Milestone v1.2 dipilih untuk memperkuat kesiapan operasional nyata sekolah: data nilai perlu dipisah per periode akademik, dan data yang sudah terkumpul perlu ditampilkan sebagai insight, bukan hanya daftar/export.
+- User juga meminta dokumen implementasi yang sangat detail setelah milestone v1.2 didefinisikan, termasuk software/dependency yang perlu disiapkan dan kode siap paste.
 
 ## Constraints
 
-- **Tech stack**: Gunakan stack repo saat ini (Next.js 16.2.7, React 19, TypeScript, Tailwind CSS 4, shadcn/ui) — ini sudah menjadi fondasi implementasi yang berjalan.
-- **Database**: PostgreSQL dengan query SQL manual — sudah sesuai spesifikasi dan setup user.
-- **Authentication**: JWT + bcrypt hash + RBAC — disebut eksplisit dalam kebutuhan non-fungsional.
-- **Performance**: Waktu respons target maksimal 3 detik dan mampu menangani minimal 500 data siswa — berasal dari dokumen spesifikasi.
-- **Scope**: Sistem hanya untuk pengolahan nilai akademik — pembayaran dan absensi tidak termasuk.
-- **UX**: UI harus responsif, mudah dipakai oleh pengguna non-teknis, dan navigasinya sederhana — kebutuhan non-fungsional utama.
-- **Language**: Semua antarmuka user-facing harus berbahasa Indonesia — ini instruksi eksplisit dari user.
-- **Delivery style**: User meminta proses dibuat cepat dan ringan, tanpa fokus pada automated testing berat — mempengaruhi cara fase-fase akan disusun.
+- **Tech stack**: Gunakan stack repo saat ini (Next.js 16.2.7, React 19, TypeScript, Tailwind CSS 4, shadcn-style component patterns) — agar pengembangan konsisten dengan codebase aktif.
+- **Database**: PostgreSQL dengan query SQL manual — fitur baru harus mengikuti pola query parameterized yang sudah ada.
+- **Authentication**: JWT + RBAC (`admin`, `guru`, `siswa`) — akses fitur baru harus dijaga lewat helper auth yang sudah ada.
+- **Business rules**: Rumus nilai akhir tetap 30/30/40 dan ambang lulus tetap 70 — milestone v1.2 tidak mengubah aturan akademik inti.
+- **Backward compatibility**: Flow v1 yang sudah berjalan (input nilai, portal siswa, export laporan) harus tetap berfungsi setelah penambahan periode.
+- **UX**: UI harus tetap berbahasa Indonesia, responsif, dan sederhana untuk pengguna non-teknis.
+- **Delivery style**: User mengutamakan output yang praktis dan langsung siap dikerjakan, termasuk panduan implementasi detail.
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Lanjutkan dari repo yang sudah ada, bukan mulai ulang | User sudah membuat scaffold Next.js, dependency, dan setup awal database | — Pending |
-| Gunakan stack aktual repo (Next.js 16) alih-alih patuh literal ke spesifikasi Next.js 15 | Repo aktif sudah berjalan di versi yang lebih baru, dan menurunkan versi akan menambah kerja tanpa nilai tambahan | — Pending |
-| Pertahankan arsitektur 3 role: admin, guru, siswa | Ini adalah inti use case dan alur sistem di dokumen spesifikasi | — Pending |
-| Prioritaskan setup planning yang cepat dan minim overhead | User secara eksplisit meminta proses yang lebih cepat dan tidak berat di automated testing | — Pending |
-| Gunakan Bahasa Indonesia untuk seluruh antarmuka pengguna | User menambahkan persyaratan bahasa setelah review requirements | — Pending |
-| Tunda keputusan detail rumus final score sampai phase planning jika belum ditemukan sumber yang lebih spesifik | Dokumen menuntut perhitungan otomatis tetapi bobot rumus tidak tertulis jelas di teks yang tersedia | — Pending |
+| Jadikan capability v1 sebagai baseline tervalidasi | Codebase sudah melampaui status dokumen planning lama | ✓ Good |
+| Fokus milestone v1.2 pada periode akademik dan analitik | Dua fitur ini paling meningkatkan kesiapan operasional nyata dan pemanfaatan data yang sudah ada | — Pending |
+| Gunakan model `periode aktif + filter periode` | Memberi jalur implementasi yang jelas tanpa memaksa redesign total semua alur v1 | — Pending |
+| Analytics v1.2 ditujukan untuk admin dan guru, bukan siswa | Insight operasional paling dibutuhkan dua role ini; portal siswa tetap fokus pada hasil pribadi | — Pending |
+| Pertahankan aturan bisnis nilai yang sudah locked | Menghindari scope creep dan menjaga konsistensi hasil akademik | ✓ Good |
+| PRD v1 dan shortlist v1.2 ditulis sebelum roadmap baru | User ingin memahami baseline produk dahulu sebelum memilih fitur milestone | ✓ Good |
 
 ## Evolution
 
@@ -82,4 +98,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-04 after initialization*
+*Last updated: 2026-06-08 after milestone v1.2 definition*
